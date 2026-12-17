@@ -1,0 +1,2 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+@Component({ selector: 'vh-products', standalone: true, template: `<section class="inner-hero"><p class="eyebrow">PRODUCTS / 03</p><h1>Ideas becoming<br><em>independent products.</em></h1><p>A home for Valhalla-built products and platforms.</p></section>`, changeDetection: ChangeDetectionStrategy.OnPush }) export class Products {}

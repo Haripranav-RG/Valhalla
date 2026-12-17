@@ -1,0 +1,3 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { SERVICES } from '../../data/services.data';
+@Component({ selector: 'vh-services', standalone: true, template: `<section class="inner-hero"><p class="eyebrow">CAPABILITIES / 01</p><h1>Engineering for<br><em>what comes next.</em></h1><p>Our service portfolio is being shaped around the problems we solve best.</p><div class="inner-service-list">@for (service of services; track service.id) {<article><span>{{ service.category }}</span><h2>{{ service.title }}</h2><p>{{ service.description }}</p></article>}</div></section>`, changeDetection: ChangeDetectionStrategy.OnPush }) export class Services { readonly services = SERVICES; }

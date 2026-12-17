@@ -1,0 +1,2 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+@Component({ selector: 'vh-about', standalone: true, template: `<section class="inner-hero"><p class="eyebrow">THE PEOPLE. THE PURPOSE. THE PRINCIPLES.</p><h1>Built on intent.<br><em>Driven by possibility.</em></h1><p>Our story, vision and engineering philosophy will take shape here.</p></section>`, changeDetection: ChangeDetectionStrategy.OnPush }) export class About {}

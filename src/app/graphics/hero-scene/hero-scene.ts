@@ -21,7 +21,6 @@ import { PlatformService } from '../../core/services/platform.service';
       <div class="canyon-wall canyon-wall--left"></div>
       <div class="canyon-wall canyon-wall--right"></div>
       <div class="floor-rings"></div>
-      <div class="fallback-monolith"></div>
     </div>
     <div class="hero-canvas" #canvasHost [class.is-visible]="webglReady()" aria-hidden="true"></div>
   `,
@@ -118,18 +117,6 @@ import { PlatformService } from '../../core/services/platform.service';
       box-shadow:
         0 0 42px rgba(96, 178, 240, 0.14),
         inset 0 0 28px rgba(139, 207, 255, 0.14);
-    }
-
-    .fallback-monolith {
-      position: absolute;
-      left: 50%;
-      bottom: 13%;
-      width: clamp(130px, 16vw, 210px);
-      height: clamp(84px, 10vw, 132px);
-      transform: translateX(-50%);
-      background: linear-gradient(160deg, #273442 0%, #101720 55%, #05080d 100%);
-      clip-path: polygon(16% 100%, 4% 64%, 25% 22%, 52% 4%, 81% 18%, 97% 58%, 85% 100%);
-      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.9);
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -386,24 +373,6 @@ export class HeroScene {
       ringGroup.add(circuitGlowDisc);
       scene.add(ringGroup);
 
-      // Sculpted dark basalt monolith boulder resting inside the center ring
-      const boulderGeo = track(this.createMonolithGeometry(three));
-      const boulderMat = track(
-        new three.MeshStandardMaterial({
-          color: 0x161d26,
-          map: wallTex,
-          bumpMap: wallTex,
-          bumpScale: 0.05,
-          roughness: 0.72,
-          metalness: 0.32,
-          flatShading: true
-        })
-      );
-      const monolith = new three.Mesh(boulderGeo, boulderMat);
-      monolith.position.set(0, -1.26, 1.35);
-      monolith.scale.set(1.25, 0.76, 0.98);
-      scene.add(monolith);
-
       // Subtle floating atmospheric dust motes
       const particleCount = isCompact ? 60 : 170;
       const positions = new Float32Array(particleCount * 3);
@@ -549,25 +518,6 @@ export class HeroScene {
     } catch {
       // Static CSS architectural fallback remains visible automatically.
     }
-  }
-
-  private createMonolithGeometry(three: typeof THREE): THREE.BufferGeometry {
-    const geo = new three.IcosahedronGeometry(1.05, 3);
-    const pos = geo.attributes['position'];
-    for (let i = 0; i < pos.count; i++) {
-      const vx = pos.getX(i);
-      const vy = pos.getY(i);
-      const vz = pos.getZ(i);
-      const wave =
-        Math.sin(vx * 3.1 + vy * 2.4) * 0.11 +
-        Math.cos(vz * 3.7 - vx * 1.9) * 0.09 +
-        Math.sin(vy * 5.2 + vz * 2.8) * 0.05;
-      const flatBase = vy < -0.45 ? 0.68 : 1;
-      const scale = 1 + wave;
-      pos.setXYZ(i, vx * scale, vy * scale * flatBase, vz * scale);
-    }
-    geo.computeVertexNormals();
-    return geo;
   }
 
   private createSkyTexture(three: typeof THREE): THREE.CanvasTexture {

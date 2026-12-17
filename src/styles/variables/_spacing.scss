@@ -1,0 +1,17 @@
+$bp-xl: 1440px;
+$bp-desktop: 1200px;
+$bp-tablet: 1024px;
+$bp-mobile: 768px;
+$bp-small: 480px;
+
+$container-max: 1380px;
+$gutter-x: clamp(1.25rem, 6vw, 6.5rem);
+$section-y: clamp(5rem, 9.5vw, 9.5rem);
+
+$z-scene: 0;
+$z-overlay: 2;
+$z-content: 5;
+$z-rail: 15;
+$z-header: 50;
+$z-drawer: 60;
+$z-progress: 70;

@@ -1,2 +1,16 @@
-@use './styles/tokens';
-@use './styles/global';
+@use '@fontsource/space-grotesk/400.css' as *;
+@use '@fontsource/space-grotesk/500.css' as *;
+@use '@fontsource/space-grotesk/600.css' as *;
+@use '@fontsource/space-grotesk/700.css' as *;
+@use '@fontsource/inter/400.css' as *;
+@use '@fontsource/inter/500.css' as *;
+@use '@fontsource/inter/600.css' as *;
+@use '@fontsource/inter/700.css' as *;
+@use '@fontsource/dm-mono/400.css' as *;
+@use '@fontsource/dm-mono/500.css' as *;
+@use './styles/variables/colors';
+@use './styles/variables/typography';
+@use './styles/variables/spacing';
+@use './styles/mixins/effects';
+@use './styles/typography/editorial';
+@use './styles/utilities/layout';

@@ -1,0 +1,54 @@
+@use '../variables/colors' as *;
+
+@mixin glass-surface($alpha: 0.72, $blur: 18px) {
+  background: rgba(6, 10, 16, $alpha);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid $color-border;
+}
+
+@mixin architectural-card {
+  position: relative;
+  border: 1px solid $color-border;
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.042) 0%,
+    rgba(13, 23, 36, 0.68) 48%,
+    rgba(5, 7, 10, 0.88) 100%
+  );
+  transition:
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s ease;
+}
+
+@mixin spotlight-overlay {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: var(--spotlight-opacity, 0);
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(139, 207, 255, 0.16),
+      rgba(139, 207, 255, 0.04) 45%,
+      transparent 72%
+    );
+  }
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 1.5px solid $color-ice;
+    outline-offset: 3px;
+  }
+}
+
+@mixin respond-max($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}
